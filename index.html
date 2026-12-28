@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#081426">
+  <title>DEZXKYU — Digital Store</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="ambient a1"></div><div class="ambient a2"></div>
+  <header class="topbar glass">
+    <a class="brand" href="#"><span class="brand-mark">D</span><span>DEZXKYU<small>DIGITAL STORE</small></span></a>
+    <nav><a href="#produk">Produk</a><a href="#cara">Cara Order</a><a href="#akun">Akun</a></nav>
+    <button class="btn btn-outline" id="loginTop">Masuk</button>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> DIGITAL GOODS MARKETPLACE</div>
+        <h1>Upgrade kebutuhan<br><span>digital kamu.</span></h1>
+        <p>Belanja produk digital dengan proses yang jelas, pembayaran terverifikasi, dan pengiriman sesuai jenis produk.</p>
+        <div class="hero-actions"><a class="btn btn-primary" href="#produk">Jelajahi Produk <b>↗</b></a><a class="btn btn-outline" href="#cara">Cara order</a></div>
+        <div class="trust"><span>✦</span> Checkout langsung di website <span>✦</span> Bantuan owner</div>
+      </div>
+      <div class="hero-card glass">
+        <div class="orb"></div><div class="mini-label">WELCOME TO</div><div class="hero-logo">DEZ<span>✦</span></div>
+        <div class="hero-card-bottom"><span>SECURE CHECKOUT</span><span class="status"><i></i> ONLINE STORE</span></div>
+      </div>
+    </section>
+    <section id="produk" class="section">
+      <div class="section-head"><div><div class="eyebrow">PILIH KEBUTUHANMU</div><h2>Produk pilihan</h2></div><span class="muted" id="productCount">Memuat produk…</span></div>
+      <div id="productGrid" class="product-grid"><div class="empty glass">Hubungkan database untuk menampilkan produk.</div></div>
+    </section>
+    <section id="cara" class="section how">
+      <div class="eyebrow">MUDAH & TRANSPARAN</div><h2>Alur pemesanan</h2>
+      <div class="steps"><article class="glass"><b>01</b><h3>Pilih produk</h3><p>Pilih produk digital yang tersedia dan baca keterangannya.</p></article><article class="glass"><b>02</b><h3>Checkout</h3><p>Masuk ke akun, buat pesanan, lalu lihat instruksi pembayaran.</p></article><article class="glass"><b>03</b><h3>Verifikasi</h3><p>Unggah bukti pembayaran. Owner memeriksa sebelum pesanan disetujui.</p></article><article class="glass"><b>04</b><h3>Terima pesanan</h3><p>Produk dikirim manual atau tersedia otomatis di halaman pesanan.</p></article></div>
+    </section>
+    <section id="akun" class="section account glass">
+      <div><div class="eyebrow">MEMBER AREA</div><h2>Akun & pesananmu</h2><p class="muted">Masuk untuk checkout, melihat status pesanan, dan mengakses produk yang sudah disetujui.</p></div>
+      <div class="account-actions"><button class="btn btn-primary" id="loginMain">Masuk / Daftar</button><button class="btn btn-outline" id="ordersBtn">Pesanan saya</button><button class="btn btn-outline" id="adminBtn" hidden>Panel Admin</button><button class="btn btn-outline" id="logoutBtn" hidden>Keluar</button></div>
+    </section>
+  </main>
+  <footer><span>© <span id="year"></span> DEZXKYU Store</span><span>Digital marketplace · Glass edition</span></footer>
+
+  <dialog id="authDialog" class="glass dialog">
+    <button class="close" data-close>×</button><div class="eyebrow">MEMBER ACCOUNT</div><h2 id="authTitle">Masuk ke DEZXKYU</h2>
+    <label>Email<input id="email" type="email" placeholder="nama@email.com"></label>
+    <label>Password<input id="password" type="password" placeholder="Minimal 8 karakter"></label>
+    <button class="btn btn-primary full" id="authSubmit">Masuk</button>
+    <p class="muted center" id="authSwitch">Belum punya akun? <a href="#" id="toggleAuth">Daftar</a></p>
+    <p class="notice" id="authNotice"></p>
+  </dialog>
+  <dialog id="orderDialog" class="glass dialog">
+    <button class="close" data-close>×</button><div class="eyebrow">CHECKOUT</div><h2 id="orderTitle">Buat pesanan</h2><p id="orderDescription" class="muted"></p>
+    <label>Catatan (opsional)<input id="orderNote" placeholder="Tulis detail yang diperlukan"></label>
+    <div class="payment-box"><b>QR pembayaran DEZXKYU</b><img src="https://cdn.yasha.web.id/api/u/my6zjbf3c6b6.jpg" alt="QR pembayaran" loading="lazy"><small>Scan QR setelah pesanan dibuat. Pastikan nominal sesuai dan konfirmasi pembayaran ke owner.</small></div>
+    <button class="btn btn-primary full" id="createOrder">Buat pesanan</button><p class="notice" id="orderNotice"></p>
+  </dialog>
+  <dialog id="ordersDialog" class="glass dialog wide">
+    <button class="close" data-close>×</button><div class="eyebrow">MEMBER AREA</div><h2>Pesanan saya</h2><div id="ordersList" class="orders-list">Masuk terlebih dahulu.</div>
+  </dialog>
+  <dialog id="adminDialog" class="glass dialog wide">
+    <button class="close" data-close>×</button><div class="eyebrow">OWNER AREA</div><h2>Kelola produk</h2>
+    <form id="productForm">
+      <input id="productId" type="hidden">
+      <label>Nama produk<input id="productName" required maxlength="100" placeholder="Nama produk"></label>
+      <label>Deskripsi<textarea id="productDescription" rows="3" placeholder="Keterangan produk"></textarea></label>
+      <label>Kategori<input id="productCategory" maxlength="60" placeholder="DIGITAL PRODUCT"></label>
+      <label>Harga (Rupiah)<input id="productPrice" type="number" min="0" step="100" required placeholder="5000"></label>
+      <div class="admin-actions"><button class="btn btn-primary" type="submit" id="saveProduct">Simpan produk</button><button class="btn btn-outline" type="button" id="resetProduct">Kosongkan</button></div>
+    </form>
+    <p class="notice" id="adminNotice"></p><h3>Produk tersimpan</h3><div id="adminProducts" class="orders-list">Memuat…</div>
+  </dialog>
+  <script src="app.js"></script>
+</body></html>
